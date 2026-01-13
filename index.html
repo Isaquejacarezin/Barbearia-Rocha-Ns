@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Rocha - Estilo Clássico | GN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background: linear-gradient(135deg, #f4f4f4 0%, #e8d5b7 100%);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, #8B4513 0%, #A0522D 100%);
+            color: #FFD700;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        header h1 {
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: fadeIn 1s ease-in;
+        }
+        nav {
+            margin-top: 15px;
+        }
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s, transform 0.3s;
+        }
+        nav a:hover {
+            color: #FFF;
+            transform: scale(1.1);
+        }
+        section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); /* Imagem de barbearia clássica */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        .hero h2 {
+            font-size: 3em;
+            margin: 0;
+            animation: slideIn 1.5s ease-out;
+        }
+        .hero p {
+            font-size: 1.3em;
+            margin-top: 10px;
+        }
+        .sobre, .servicos, .galeria, .contato, .comentarios {
+            background: linear-gradient(135deg, #FFF8DC 0%, #F5DEB3 100%);
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            padding: 30px;
+            transition: transform 0.3s;
+        }
+        .sobre:hover, .servicos:hover, .galeria:hover, .contato:hover, .comentarios:hover {
+            transform: translateY(-5px);
+        }
+        .sobre h3, .servicos h3, .galeria h3, .contato h3, .comentarios h3 {
+            color: #8B4513;
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+        .servicos ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .servicos li {
+            margin: 15px;
+            font-size: 1.3em;
+            background: #8B4513;
+            color: #FFD700;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        .servicos li:hover {
+            background: #A0522D;
+        }
+        .servicos li i {
+            margin-right: 10px;
+        }
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .galeria img {
+            width: 300px;
+            height: 200px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .galeria img:hover {
+            transform: scale(1.05);
+        }
+        .contato p {
+            text-align: center;
+            font-size: 1.3em;
+            margin: 10px 0;
+        }
+        .contato i {
+            color: #8B4513;
+            margin-right: 10px;
+        }
+        .comentarios form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .comentarios input, .comentarios textarea {
+            width: 80%;
+            max-width: 500px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #8B4513;
+            border-radius: 5px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1em;
+        }
+        .comentarios button {
+            background: #8B4513;
+            color: #FFD700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .comentarios button:hover {
+            background: #A0522D;
+        }
+        .comentarios #commentsList {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .comment {
+            background: #FFF;
+            border: 1px solid #DDD;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .comment strong {
+            color: #8B4513;
+        }
+        footer {
+            background: linear-gradient(90deg, #8B4513 0%, #A0522D 100%);
+            color: #FFD700;
+            text-align: center;
+            padding: 20px;
+            font-size: 1em;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.4);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            .hero h2 {
+                font-size: 2.2em;
+            }
+            .servicos ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .servicos li {
+                width: 80%;
+            }
+            .galeria img {
+                width: 100%;
+                height: auto;
+            }
+            .comentarios input, .comentarios textarea {
+                width: 90%;
+            }
+            section {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Barbearia Rocha</h1>
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#contato">Contato</a>
+            <a href="#comentarios">Comentários</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Bem-vindo à Barbearia Rocha</h2>
+        <p>Com um ambiente familiar, aconchegante e descontraido  vc tera o melhor atendimento aqui na Barbearia Rocha.</p>
+    </section>
+
+    <section id="sobre" class="sobre">
+        <h3>Sobre Nós</h3>
+        <p>Na Barbearia Rocha, oferecemos cortes de cabelo e barba com técnicas tradicionais, em um ambiente acolhedor que remete às barbearias clássicas. Nosso barbeiro é especialista em proporcionar uma experiência única, com atenção aos detalhes e respeito às raízes do ofício.</p>
+    </section>
+
+    <section id="servicos" class="servicos">
+        <h3>Nossos Serviços</h3>
+        <ul>
+            <li><i class="fas fa-cut"></i>Corte de Cabelo Clássico</li>
+            <li><i class="fas fa-razor"></i>Barba Feita à Navalha</li>
+            <li><i class="fas fa-eye"></i>Bigode e Sobrancelhas</li>
+            <li><i class="fas fa-spa"></i>Tratamentos Capilares</li>
+            <li><i class="fas fa-user-tie"></i>Consultoria de Estilo</li>
+        </ul>
+    </section>
+
+    <section id="galeria" class="galeria">
+        <h3>Galeria de Cortes</h3>
+        <img src="C:\Users\ip521\OneDrive\Desktop\,\Pagina de login\img (3).jpg">
+        <img src="C:\Users\ip521\OneDrive\Desktop\,\Pagina de login\img (2).jpg">
+        <img src="C:\Users\ip521\OneDrive\Desktop\,\Pagina de login\img (1).jpg">
+        <img src="C:\Users\ip521\OneDrive\Desktop\,\Pagina de login\img (5).jpg">
+    </section>
+
+    <section id="contato" class="contato">
+        <h3>Contato</h3>
+        <p><i class="fas fa-phone"></i><strong>Número de Celular:</strong> +55 51 9736-1809</p>
+        <p><i class="fas fa-map-marker-alt"></i><strong>Endereço:</strong> Avenida Santa Rita, 3672, bairro California, Nova Santa Rita, Rio Grande do Sul</p>
+        <p>Agende seu horário ligando ou visitando-nos!</p>
+    </section>
+
+    <section id="comentarios" class="comentarios">
+        <h3>Comentários</h3>
+        <form id="commentForm">
+            <input type="text" id="name" placeholder="Seu nome" required>
+            <textarea id="comment" placeholder="Seu comentário" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+        <div id="commentsList"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Barbearia Rocha. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        alert('Seja bem vindo a Barbearia Rocha!');
+
+        // Sistema de comentários usando localStorage
+        const commentForm = document.getElementById('commentForm');
+        const commentsList = document.getElementById('commentsList');
+
+        // Carregar comentários do localStorage
+        function loadComments() {
+            const comments = JSON.parse(localStorage.getItem('comments')) || [];
+            commentsList.innerHTML = '';
+            comments.forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment';
+                commentDiv.innerHTML = `<strong>${comment.name}:</strong> ${comment.text}`;
+                commentsList.appendChild(commentDiv);
+            });
+        }
+
+        // Salvar comentário
+        commentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const text = document.getElementById('comment').value;
+            const comments = JSON.parse(localStorage.getItem('comments')) || [];
+            comments.push({ name, text });
+            localStorage.setItem('comments', JSON.stringify(comments));
+            document.getElementById('name').value = '';
+            document.getElementById('comment').value = '';
+            loadComments();
+        });
+
+        // Carregar comentários ao iniciar
+        loadComments();
+    </script>
+</body>
+</html>
